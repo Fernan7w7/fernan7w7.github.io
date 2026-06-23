@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<!--
+  oh hey.
+  didn't expect to see you here.
+
+  so you inspect source code for fun huh?
+  you'd fit right in with me.
+
+  since you're already here:
+  ↳ spotify : https://open.spotify.com/user/tv6w0yy2zsvjkceppo1sphr6e?si=3c41b864cecf4c5e
+
+  also yes, i use arch btw.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fernando Centurión — EVM Security Researcher</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0A0C0F;
+    --surface:#121518;
+    --card:#1A1E24;
+    --accent:#0FF4C0;
+    --muted:#8892A4;
+    --body:#C9D1DC;
+    --border:#1E2530;
+    --mono:'JetBrains Mono',monospace;
+    --sans:'Inter',sans-serif;
+    --max:1200px;
+    --pad:3rem;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--body);font-family:var(--sans);font-size:15px;line-height:1.7;min-height:100vh}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:100;background:rgba(10,12,15,0.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;height:52px}
+  .nav-logo{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:0.05em}
+  .nav-links{display:flex;gap:2rem}
+  .nav-links a{font-family:var(--mono);font-size:11px;color:var(--muted);text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s}
+  .nav-links a:hover{color:var(--accent)}
+
+  /* LAYOUT */
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  section{padding:5rem 0}
+  .section-inner{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  .hex-eyebrow{font-family:var(--mono);font-size:11px;color:var(--accent);opacity:0.6;letter-spacing:0.15em;margin-bottom:0.6rem}
+  h2{font-family:var(--mono);font-size:1.5rem;font-weight:700;color:#E8EFF8;margin-bottom:0.4rem}
+  h3{font-family:var(--mono);font-size:0.95rem;font-weight:700;color:#E8EFF8;margin-bottom:0.4rem}
+  .section-header{margin-bottom:2.5rem}
+
+  /* HERO — full width, two-column */
+  .hero{min-height:92vh;display:flex;align-items:center;padding:0 var(--pad);max-width:var(--max);margin:0 auto}
+  .hero-left{flex:1;padding-right:4rem}
+  .hero-right{width:340px;flex-shrink:0}
+  .hero-pre{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:0.12em;margin-bottom:1.25rem}
+  .hero-name{font-family:var(--mono);font-size:clamp(2.8rem,4.5vw,4.2rem);font-weight:700;color:#E8EFF8;line-height:1.05;margin-bottom:0.5rem}
+  .hero-name span{color:var(--accent)}
+  .hero-role{font-family:var(--mono);font-size:clamp(0.95rem,1.8vw,1.2rem);color:var(--muted);margin-bottom:1.75rem;min-height:2rem}
+  .cursor{display:inline-block;width:2px;height:1em;background:var(--accent);margin-left:2px;vertical-align:text-bottom;animation:blink 1s step-end infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+  .hero-desc{font-size:14px;color:var(--muted);max-width:480px;line-height:1.85;margin-bottom:2rem}
+  .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
+  .btn-primary{font-family:var(--mono);font-size:12px;letter-spacing:0.08em;padding:0.65rem 1.5rem;background:var(--accent);color:#0A0C0F;font-weight:700;border:none;cursor:pointer;text-decoration:none;transition:opacity 0.2s;display:inline-block}
+  .btn-primary:hover{opacity:0.85}
+  .btn-ghost{font-family:var(--mono);font-size:12px;letter-spacing:0.08em;padding:0.65rem 1.5rem;background:transparent;color:var(--accent);border:1px solid var(--accent);cursor:pointer;text-decoration:none;opacity:0.7;transition:opacity 0.2s;display:inline-block}
+  .btn-ghost:hover{opacity:1}
+
+  /* HERO STATS — vertical stack on right */
+  .hero-stats{display:flex;flex-direction:column;gap:0}
+  .stat-block{border:1px solid var(--border);padding:1.25rem 1.5rem;background:var(--card);margin-bottom:-1px}
+  .stat-val{font-family:var(--mono);font-size:2rem;font-weight:700;color:#E8EFF8;line-height:1}
+  .stat-label{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-top:6px}
+  .stat-sub{font-family:var(--mono);font-size:10px;color:var(--accent);opacity:0.5;margin-top:2px}
+
+  /* ABOUT — two col */
+  .about-layout{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+  .about-text{color:var(--muted);font-size:14px;line-height:1.85}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem}
+  .about-card{background:var(--card);border:1px solid var(--border);padding:1rem 1.25rem}
+  .about-card-label{font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.4rem;opacity:0.7}
+  .about-card-val{font-size:12px;color:var(--body);line-height:1.5}
+
+  /* RESEARCH — side by side */
+  .research-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+  .research-card{background:var(--card);border:1px solid var(--border);padding:1.75rem;position:relative;overflow:hidden}
+  .research-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--accent)}
+  .research-meta{font-family:var(--mono);font-size:10px;color:var(--accent);opacity:0.6;margin-bottom:0.6rem;letter-spacing:0.08em}
+  .research-desc{font-size:13px;color:var(--muted);margin-top:0.6rem;line-height:1.75}
+  .badges{margin-top:1rem;display:flex;flex-wrap:wrap;gap:6px}
+  .badge{font-family:var(--mono);font-size:10px;padding:3px 8px;border:1px solid;letter-spacing:0.05em}
+  .badge-green{color:#0FF4C0;border-color:rgba(15,244,192,0.3)}
+  .badge-blue{color:#7EB8F7;border-color:rgba(126,184,247,0.3)}
+  .badge-purple{color:#B39DDB;border-color:rgba(179,157,219,0.3)}
+
+  /* PROJECTS — 4-col grid */
+  .projects-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+  .project-card{background:var(--card);border:1px solid var(--border);padding:1.25rem;transition:border-color 0.2s;display:flex;flex-direction:column}
+  .project-card:hover{border-color:rgba(15,244,192,0.3)}
+  .project-name{font-family:var(--mono);font-size:13px;font-weight:700;color:#E8EFF8;margin-bottom:0.5rem}
+  .project-desc{font-size:12px;color:var(--muted);line-height:1.65;flex:1}
+  .project-link{font-family:var(--mono);font-size:10px;color:var(--accent);text-decoration:none;display:inline-block;margin-top:1rem;opacity:0.65;letter-spacing:0.06em;transition:opacity 0.2s}
+  .project-link:hover{opacity:1}
+
+  /* SKILLS — 4-col */
+  .skills-layout{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--border)}
+  .skill-group{padding:1.5rem;border-right:1px solid var(--border)}
+  .skill-group:last-child{border-right:none}
+  .skill-group-label{font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1rem;opacity:0.6}
+  .skill-tag{font-family:var(--mono);font-size:11px;color:var(--muted);display:block;padding:5px 0;border-bottom:1px solid var(--border)}
+  .skill-tag:last-child{border-bottom:none}
+
+  /* CONTACT — horizontal row */
+  .contact-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  .contact-link{font-family:var(--mono);font-size:13px;color:var(--body);text-decoration:none;display:flex;flex-direction:column;gap:0.3rem;padding:1.25rem 1.5rem;border:1px solid var(--border);transition:border-color 0.2s,color 0.2s}
+  .contact-link:hover{border-color:rgba(15,244,192,0.4);color:var(--accent)}
+  .contact-link-prefix{font-size:10px;color:var(--accent);opacity:0.5;letter-spacing:0.1em}
+  .contact-link-val{font-size:12px}
+
+  /* DIVIDER */
+  .section-divider{border:none;border-top:1px solid var(--border);margin:0}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--border);padding:2rem var(--pad);display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;color:var(--muted);opacity:0.45;max-width:100%}
+
+  /* RESPONSIVE */
+  @media(max-width:960px){
+    :root{--pad:1.5rem}
+    .hero{flex-direction:column;justify-content:center;gap:3rem;padding-top:4rem;padding-bottom:4rem;min-height:auto}
+    .hero-left{padding-right:0}
+    .hero-right{width:100%}
+    .hero-stats{flex-direction:row}
+    .stat-block{flex:1}
+    .about-layout{grid-template-columns:1fr}
+    .research-grid{grid-template-columns:1fr}
+    .projects-grid{grid-template-columns:1fr 1fr}
+    .skills-layout{grid-template-columns:1fr 1fr}
+    .skill-group:nth-child(2){border-right:none}
+    .skill-group:nth-child(3){border-top:1px solid var(--border)}
+    .contact-row{grid-template-columns:1fr}
+  }
+  @media(max-width:560px){
+    .projects-grid{grid-template-columns:1fr}
+    .skills-layout{grid-template-columns:1fr}
+    .skill-group{border-right:none;border-bottom:1px solid var(--border)}
+    .about-grid{grid-template-columns:1fr}
+    .nav-links{gap:1rem}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .cursor{animation:none;opacity:1}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">fernan@nycu:~$</span>
+  <div class="nav-links">
+    <a href="#about">about</a>
+    <a href="#research">research</a>
+    <a href="#projects">projects</a>
+    <a href="#skills">skills</a>
+    <a href="#contact">contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-pre">// security researcher &amp; systems engineer-ish</div>
+      <div class="hero-name">Fernando<br><span>Centurión.</span></div>
+      <div class="hero-role"><span id="typed"></span><span class="cursor"></span></div>
+      <p class="hero-desc">Researcher at NYCU specializing in EVM security, smart contract vulnerability detection, and LLM-augmented program analysis.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#research">View Research</a>
+        <a class="btn-ghost" href="#contact">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stats">
+        <div class="stat-block">
+          <div class="stat-val">0.9256</div>
+          <div class="stat-label">Macro F1</div>
+          <div class="stat-sub">TRACE pipeline</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-val">14</div>
+          <div class="stat-label">Vuln Classes</div>
+          <div class="stat-sub">across 3 superclasses</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-val">198</div>
+          <div class="stat-label">Contracts</div>
+          <div class="stat-sub">benchmark dataset</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-val">3.4×</div>
+          <div class="stat-label">vs Slither</div>
+          <div class="stat-sub">F1 improvement</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 
+  psst. this div is invisible on the page.
+  good job finding it though, ngl.
+-->
+<div id="ghost" style="display:none" aria-hidden="true" data-message="you just read a hidden div. what are you gonna do with that information." data-hint="check the console too"></div>
+
+<hr class="section-divider">
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="hex-eyebrow">0x01 // about</div>
+      <h2>Who I Am</h2>
+    </div>
+    <div class="about-layout">
+      <p class="about-text">Systems researcher focused on blockchain security and applied program analysis. I build tools that find vulnerabilities in smart contracts — combining static analysis, EVM trace interpretation, and large language models.<br><br>My work sits at the intersection of offensive security, programming language theory, and AI — with a focus on making vulnerability detection accurate enough to be useful in practice. I am also passionate about low-level systems.</p>
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="about-card-label">Affiliation</div>
+          <div class="about-card-val">National Yang Ming Chiao Tung University</div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-label">Focus</div>
+          <div class="about-card-val">Blockchain Security / EVM Analysis</div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-label">Location</div>
+          <div class="about-card-val">Hsinchu, Taiwan</div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-label">Interests</div>
+          <div class="about-card-val">Offensive Sec · DeFi · Cryptography · OS · ML</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="hex-eyebrow">0x02 // research</div>
+      <h2>Current Work</h2>
+    </div>
+    <div class="research-grid">
+      <div class="research-card">
+        <div class="research-meta">PRIMARY PROJECT · 2024–PRESENT</div>
+        <h3>TRACE — Trace-based Reasoning for Automated Contract Examination</h3>
+        <p class="research-desc">An LLM-augmented pipeline for Ethereum smart contract vulnerability detection. Uses EVM execution traces as semantic input to identify vulnerability patterns across 14 classes, substantially outperforming existing static analyzers (Slither ~0.27, Mythril ~0.05).</p>
+        <div class="badges">
+          <span class="badge badge-green">Macro F1: 0.9256</span>
+          <span class="badge badge-blue">vs Slither ~0.27</span>
+          <span class="badge badge-purple">198 contracts</span>
+        </div>
+      </div>
+      <div class="research-card">
+        <div class="research-meta">DATASET · OPEN SOURCE</div>
+        <h3>EVM Trace Dataset</h3>
+        <p class="research-desc">Mixed benchmark combining SmartBugs Curated, Not-So-Smart-Contracts, DeFiHackLabs, and ~50 original hand-crafted contracts. Covers three vulnerability superclasses: Operation Ordering, Guard Absence, and State Visibility violations.</p>
+        <div class="badges">
+          <span class="badge badge-green">github.com/Fernan7w7/evm-trace-dataset</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="hex-eyebrow">0x03 // projects</div>
+      <h2>Selected Work</h2>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-name">AI Active Defense</div>
+        <div class="project-desc">FastAPI intrusion detection engine with Isolation Forest + LSTM, 10-feature keystroke dynamics extractor, and Telegram alerting for credential stuffing defense.</div>
+        <a class="project-link" href="https://github.com/Fernan7w7/AI-active-defense" target="_blank" rel="noopener">→ Fernan7w7/AI-active-defense</a>
+      </div>
+      <div class="project-card">
+        <div class="project-name">Mini-DES Cryptanalysis</div>
+        <div class="project-desc">Many-time-pad and reused-keystream attacks on a custom Mini-DES implementation. Includes SageMath AES S-Box analysis and NIST SP 800-22 RNG testing.</div>
+        <a class="project-link" href="#">→ Cryptography Engineering</a>
+      </div>
+      <div class="project-card">
+        <div class="project-name">P2P Secure Chat CLI</div>
+        <div class="project-desc">High-confidentiality terminal chat in C using libsodium, Tor hidden services, and the Noise_XX handshake pattern. Built for resource-constrained Linux environments.</div>
+        <a class="project-link" href="#">→ Systems Security</a>
+      </div>
+      <div class="project-card">
+        <div class="project-name">Echidna Fuzzing Suite</div>
+        <div class="project-desc">Smart contract fuzzing setup via Echidna + Medusa on Docker, targeting the TRACE benchmark corpus for vulnerability ground-truth validation.</div>
+        <a class="project-link" href="#">→ EVM Security Lab</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="hex-eyebrow">0x04 // skills</div>
+      <h2>Technical Stack</h2>
+    </div>
+    <div class="skills-layout">
+      <div class="skill-group">
+        <div class="skill-group-label">Security</div>
+        <span class="skill-tag">EVM / Solidity</span>
+        <span class="skill-tag">Smart Contract Auditing</span>
+        <span class="skill-tag">Fuzzing (Echidna/Medusa)</span>
+        <span class="skill-tag">Cryptography Eng.</span>
+        <span class="skill-tag">DeFi Attack Vectors</span>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Systems &amp; Languages</div>
+        <span class="skill-tag">C / C++</span>
+        <span class="skill-tag">Python / FastAPI</span>
+        <span class="skill-tag">Solidity</span>
+        <span class="skill-tag">Linux / Arch</span>
+        <span class="skill-tag">Bash / CLI tooling</span>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">AI &amp; Analysis</div>
+        <span class="skill-tag">LLM Pipelines</span>
+        <span class="skill-tag">Deep Learning</span>
+        <span class="skill-tag">Diffusion Models</span>
+        <span class="skill-tag">Program Analysis</span>
+        <span class="skill-tag">SageMath</span>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Tools &amp; Infra</div>
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">Slither / Mythril</span>
+        <span class="skill-tag">Wireshark / BurpSuite</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="hex-eyebrow">0x05 // contact</div>
+      <h2>Get in Touch</h2>
+    </div>
+    <div class="contact-row">
+      <a class="contact-link" href="https://github.com/Fernan7w7" target="_blank" rel="noopener">
+        <span class="contact-link-prefix">gh://</span>
+        <span class="contact-link-val">github.com/Fernan7w7</span>
+      </a>
+      <a class="contact-link" href="mailto:f.centurion2002@gmail.com">
+        <span class="contact-link-prefix">mail://</span>
+        <span class="contact-link-val">f.centurion2002@gmail.com</span>
+      </a>
+    <!-- <a class="contact-link" href="https://github.com/Fernan7w7/evm-trace-dataset" target="_blank" rel="noopener">
+        <span class="contact-link-prefix">paper://</span>
+        <span class="contact-link-val">TRACE — coming soon</span>
+      </a> -->
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>fernan@nycu:~$</span>
+  <span>© 2026 Fernando Centurión</span>
+</footer>
+
+<script>
+  // ---- typewriter ----
+  const roles = [
+    "Security Researcher",
+    "LLM-Augmented Analysis",
+    "Smart Contract enthusiast",
+    "Systems Programmer",
+    "Open-source supporter"
+  ];
+  let ri = 0, ci = 0, deleting = false;
+  const el = document.getElementById('typed');
+  function type() {
+    const word = roles[ri];
+    if (!deleting) {
+      el.textContent = word.slice(0, ci + 1);
+      ci++;
+      if (ci === word.length) { deleting = true; setTimeout(type, 1800); return; }
+    } else {
+      el.textContent = word.slice(0, ci - 1);
+      ci--;
+      if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; }
+    }
+    setTimeout(type, deleting ? 45 : 80);
+  }
+  type();
+
+  const C = '\x1b[0m', G = '\x1b[32m', A = '\x1b[36m', Y = '\x1b[33m', D = '\x1b[2m';
+
+  console.log(
+    '%c' +
+    '████████╗██████╗  █████╗  ██████╗███████╗\n' +
+    '╚══██╔══╝██╔══██╗██╔══██╗██╔════╝██╔════╝\n' +
+    '   ██║   ██████╔╝███████║██║     █████╗  \n' +
+    '   ██║   ██╔══██╗██╔══██║██║     ██╔══╝  \n' +
+    '   ██║   ██║  ██║██║  ██║╚██████╗███████╗\n' +
+    '   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚══════╝',
+    'color:#0FF4C0; font-family:monospace; font-size:11px; line-height:1.4'
+  );
+
+  console.log('%cyo.', 'color:#E8EFF8; font-size:22px; font-weight:bold; font-family:monospace');
+
+  console.log(
+    '%cyou opened devtools on a portfolio page.\nthat says a lot about you, and honestly? respect.',
+    'color:#8892A4; font-family:monospace; font-size:13px; line-height:1.6'
+  );
+
+  console.log(
+    '%c> what are you looking for?',
+    'color:#0FF4C0; font-family:monospace; font-size:13px'
+  );
+
+  setTimeout(() => {
+    console.log(
+      '%c  bugs?    there are none. probably.\n  my email? f.centurion2002@gmail.com\n  my soul?  not for sale.',
+      'color:#8892A4; font-family:monospace; font-size:12px; line-height:1.8'
+    );
+  }, 600);
+
+  setTimeout(() => {
+    console.log(
+      '%c> hint: there\'s also a hidden div in the DOM. you\'ll know it when you find it.',
+      'color:#B39DDB; font-family:monospace; font-size:11px'
+    );
+  }, 1400);
+
+  setTimeout(() => {
+    console.log(
+      '%c// i use arch btw',
+      'color:#1E2530; font-family:monospace; font-size:11px'
+    );
+  }, 2400);
+</script>
+
+</body>
+</html>
